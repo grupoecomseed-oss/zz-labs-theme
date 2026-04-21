@@ -1,0 +1,196 @@
+{% stylesheet %}
+.zz-cta {
+  background: linear-gradient(180deg, var(--zz-bg-warm) 0%, var(--zz-bg-base) 85%);
+  padding: 120px 24px 100px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.zz-cta__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+.zz-cta__headline {
+  font-size: 56px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: 1.05;
+  margin: 0;
+}
+.zz-cta__headline span { display: block; }
+.zz-cta__sub {
+  font-size: 18px;
+  color: var(--zz-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 540px;
+}
+
+.zz-cta__image,
+.zz-cta__placeholder {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1/1;
+  border-radius: var(--zz-radius-lg);
+  overflow: hidden;
+  position: relative;
+  margin: 12px 0;
+}
+.zz-cta__image {
+  box-shadow: 0 0 120px 20px rgba(201, 64, 42, 0.35),
+              0 0 40px rgba(201, 64, 42, 0.5);
+}
+.zz-cta__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.zz-cta__placeholder {
+  background: var(--zz-bg-card);
+  border: 2px dashed var(--zz-border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  color: var(--zz-text-muted);
+}
+.zz-cta__placeholder-text {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+}
+.zz-cta__placeholder-text strong {
+  color: var(--zz-text-primary);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: var(--zz-fw-bold);
+}
+
+.zz-cta__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+}
+.zz-cta__btn {
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  padding: 22px 32px;
+  border: 0;
+  border-radius: var(--zz-radius-pill);
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-bold);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+  letter-spacing: 0.01em;
+  box-shadow: var(--zz-shadow-cta);
+  width: 100%;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.zz-cta__btn:hover { background-color: var(--zz-red-hover); transform: translateY(-2px); }
+.zz-cta__btn:disabled {
+  background-color: var(--zz-text-dim);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.zz-cta__trust {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--zz-text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 749px) {
+  .zz-cta { padding: 88px 20px 80px; }
+  .zz-cta__headline { font-size: 38px; }
+  .zz-cta__sub { font-size: 16px; }
+  .zz-cta__btn { font-size: 16px; padding: 18px 26px; }
+  .zz-cta__trust { gap: 12px; font-size: 11px; }
+}
+{% endstylesheet %}
+
+{%- assign cta_variant = product.selected_or_first_available_variant -%}
+
+<section class="zz-cta" id="comprar-final" aria-label="Compra final">
+  <div class="zz-cta__inner">
+    <h2 class="zz-cta__headline">
+      <span>Una bombilla. 21,99€.</span>
+      <span>Esta noche ya es diferente.</span>
+    </h2>
+    <p class="zz-cta__sub">Frente a 500€ de consultoría. Sin métodos. Sin consistencia.</p>
+
+    {% if section.settings.final_cta_image %}
+      <div class="zz-cta__image">
+        <img src="{{ section.settings.final_cta_image | image_url: width: 1400 }}"
+             alt="{{ section.settings.final_cta_image.alt | default: 'Bombilla ZZ Labs encendida' | escape }}"
+             width="1400" height="1400" loading="lazy">
+      </div>
+    {% else %}
+      <div class="zz-cta__placeholder" role="img" aria-label="Imagen pendiente">
+        <span class="zz-cta__placeholder-text">
+          <strong>Imagen pendiente</strong>
+          1400×1400px — Foto producto encendido, fondo negro — subir desde el editor
+        </span>
+      </div>
+    {% endif %}
+
+    {% if product and cta_variant %}
+      <form method="post" action="/cart/add" class="zz-cta__form">
+        <input type="hidden" name="id" value="{{ cta_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="zz-cta__btn" {% unless cta_variant.available %}disabled{% endunless %}>
+          {% if cta_variant.available %}
+            Añadir al carrito — {{ cta_variant.price | money_without_trailing_zeros }} →
+          {% else %}
+            Agotado temporalmente
+          {% endif %}
+        </button>
+      </form>
+    {% else %}
+      <a href="#comprar" class="zz-cta__btn">Añadir al carrito — 21,99€ →</a>
+    {% endif %}
+
+    <div class="zz-cta__trust" aria-label="Garantías">
+      <span>🔒 Pago seguro</span>
+      <span>📦 Envío 24-48h</span>
+      <span>↩️ Devolución 30 días</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ CTA Final",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "final_cta_image",
+      "label": "Foto producto encendido — fondo negro, 1400x1400px"
+    }
+  ],
+  "presets": [{ "name": "ZZ CTA Final" }]
+}
+{% endschema %}

@@ -1,0 +1,183 @@
+{% stylesheet %}
+.zz-problema {
+  background-color: var(--zz-bg-base);
+  padding: 56px 24px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.zz-problema::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(3, 8, 18, 0.9) 0%, rgba(3, 8, 18, 0.3) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.zz-problema__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.zz-problema__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  margin-bottom: 24px;
+  display: block;
+}
+.zz-problema__headline {
+  font-size: 48px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+  margin: 0 0 20px;
+}
+.zz-problema__sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--zz-text-muted);
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+.zz-problema__body {
+  max-width: 680px;
+  margin: 0 auto 64px;
+  text-align: left;
+  color: #C5C5C0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.zz-problema__body p {
+  margin: 0 0 18px;
+}
+.zz-problema__body p:last-child { margin-bottom: 0; }
+
+.zz-problema__lead {
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: var(--zz-fw-medium);
+  line-height: 1.35;
+  margin: 0 0 32px;
+}
+
+.zz-problema__hl {
+  color: var(--zz-red);
+  font-weight: 700;
+}
+
+.zz-problema__turning-point {
+  text-align: center;
+  font-weight: var(--zz-fw-bold);
+  font-size: 32px;
+  color: #FFFFFF;
+  margin: 56px 0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.zz-problema__inner-voice {
+  font-style: italic;
+  color: #888780;
+}
+
+.zz-problema__quote {
+  padding: 20px 28px;
+  border-left: 3px solid var(--zz-red);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  margin-top: 40px;
+}
+.zz-problema__quote p { margin: 0 0 8px; }
+.zz-problema__quote p:last-child { margin-bottom: 0; }
+.zz-problema__quote p:first-child {
+  color: #FFFFFF;
+  font-weight: var(--zz-fw-bold);
+}
+
+@media (max-width: 560px) {
+  .zz-problema__body { font-size: 16px; }
+  .zz-problema__lead { font-size: 18px; margin-bottom: 24px; }
+  .zz-problema__turning-point { font-size: 24px; margin: 48px 0; }
+  .zz-problema__quote { padding: 18px 22px; }
+}
+.zz-problema__data {
+  margin-top: 48px;
+}
+.zz-problema__number {
+  font-size: 120px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-red);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  display: block;
+  text-shadow: 0 0 80px rgba(201, 64, 42, 0.3);
+}
+.zz-problema__number-label {
+  font-size: 15px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-red);
+  margin-top: 10px;
+  display: block;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.zz-problema__number-time {
+  font-size: 14px;
+  color: var(--zz-text-muted);
+  margin-top: 6px;
+  display: block;
+  line-height: 1.4;
+}
+.zz-problema__source {
+  font-size: 11px;
+  color: var(--zz-text-dim);
+  margin-top: 12px;
+  display: block;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (max-width: 749px) {
+  .zz-problema { padding: 40px 20px 72px; }
+  .zz-problema__sub { font-size: 16px; margin-bottom: 40px; }
+  .zz-problema__number { font-size: 88px; }
+}
+@media (max-width: 560px) {
+  .zz-problema__headline { font-size: 38px; line-height: 1.15; }
+}
+{% endstylesheet %}
+
+<section class="zz-problema" aria-label="El problema: luz blanca y sueño del bebé">
+  <div class="zz-problema__inner">
+    <span class="zz-problema__eyebrow">¿Por qué tu bebé no vuelve a dormirse?</span>
+    <h2 class="zz-problema__headline">Cada vez que enciendes la luz, empezáis de cero.</h2>
+    <div class="zz-problema__body">
+      <p class="zz-problema__lead">Tu bebé no tiene ningún problema para dormir.</p>
+      <p>Cuando se despierta para una toma o un cambio de pañal, su cuerpo todavía tiene <strong class="zz-problema__hl">melatonina circulando</strong>. La melatonina es la hormona que le mantiene en modo sueño — la que hace que pueda volver a dormirse solo.</p>
+      <p class="zz-problema__turning-point">Pero entonces enciendes la luz.</p>
+      <p>Sus células detectan la luz blanca y mandan una señal urgente a su cerebro: <em class="zz-problema__inner-voice">ha amanecido. Es de día. Hora de activarse.</em></p>
+      <p>En <strong class="zz-problema__hl">30 segundos</strong>, su cuerpo destruye casi toda esa melatonina. Como si nunca hubiera empezado a dormirse.</p>
+      <div class="zz-problema__quote">
+        <p>No es tu bebé.</p>
+        <p>Es <strong class="zz-problema__hl">la bombilla que tienes en la habitación</strong>, mandándole la señal equivocada cada vez que la enciendes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ Problema",
+  "settings": [],
+  "presets": [{ "name": "ZZ Problema" }]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "zz-product-hero",
+      "settings": {}
+    },
+    "problema": {
+      "type": "zz-problema",
+      "settings": {}
+    },
+    "ciencia": {
+      "type": "zz-ciencia",
+      "settings": {}
+    },
+    "instalacion": {
+      "type": "zz-instalacion",
+      "settings": {}
+    },
+    "comparativa": {
+      "type": "zz-comparativa",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "zz-reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "zz-faq",
+      "settings": {}
+    },
+    "cta-final": {
+      "type": "zz-cta-final",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "problema",
+    "ciencia",
+    "instalacion",
+    "comparativa",
+    "reviews",
+    "faq",
+    "cta-final"
+  ]
+}

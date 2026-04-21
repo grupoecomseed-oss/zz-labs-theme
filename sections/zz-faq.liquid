@@ -1,0 +1,181 @@
+{% stylesheet %}
+.zz-faq {
+  background-color: var(--zz-bg-base);
+  padding: 100px 24px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+}
+.zz-faq__inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.zz-faq__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.zz-faq__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-red);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  margin-bottom: 16px;
+  display: block;
+}
+.zz-faq__title {
+  font-size: 42px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+  margin: 0;
+}
+.zz-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.zz-faq__item {
+  background: var(--zz-glass-bg);
+  border: 1px solid var(--zz-border-subtle);
+  border-radius: var(--zz-radius-md);
+  overflow: hidden;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.zz-faq__item[open] {
+  border-color: var(--zz-border-medium);
+  background: var(--zz-glass-bg-strong);
+}
+.zz-faq__summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  font-size: 17px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-primary);
+  line-height: 1.4;
+}
+.zz-faq__summary::-webkit-details-marker { display: none; }
+.zz-faq__summary:focus-visible {
+  outline: 2px solid var(--zz-red);
+  outline-offset: -2px;
+}
+.zz-faq__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(201, 64, 42, 0.12);
+  color: var(--zz-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 250ms ease, background 200ms ease;
+  position: relative;
+}
+.zz-faq__icon::before,
+.zz-faq__icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+}
+.zz-faq__icon::before { width: 12px; height: 2px; }
+.zz-faq__icon::after { width: 2px; height: 12px; transition: transform 250ms ease; }
+.zz-faq__item[open] .zz-faq__icon::after { transform: scaleY(0); }
+.zz-faq__item[open] .zz-faq__icon { background: var(--zz-red); color: #FFFFFF; }
+.zz-faq__answer {
+  padding: 0 26px 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--zz-text-muted);
+  margin: 0;
+}
+
+@media (max-width: 749px) {
+  .zz-faq { padding: 72px 20px; }
+  .zz-faq__title { font-size: 30px; }
+  .zz-faq__summary { padding: 18px 20px; font-size: 16px; }
+  .zz-faq__answer { padding: 0 20px 20px; font-size: 14px; }
+}
+{% endstylesheet %}
+
+<section class="zz-faq" id="faq" aria-label="Preguntas frecuentes">
+  <div class="zz-faq__inner">
+    <div class="zz-faq__header">
+      <span class="zz-faq__eyebrow">Preguntas frecuentes</span>
+      <h2 class="zz-faq__title">Lo que nos preguntan siempre</h2>
+    </div>
+
+    <div class="zz-faq__list" id="ZZFaqList">
+      <details class="zz-faq__item">
+        <summary class="zz-faq__summary">
+          <span>¿Vale con cualquier lámpara de casa?</span>
+          <span class="zz-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <p class="zz-faq__answer">Sí. Casquillo E27 estándar — el mismo que tiene prácticamente cualquier lámpara de mesa, pie o techo. Sin adaptadores. Sin instalar nada.</p>
+      </details>
+
+      <details class="zz-faq__item">
+        <summary class="zz-faq__summary">
+          <span>¿No es lo mismo que una bombilla roja de Amazon?</span>
+          <span class="zz-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <p class="zz-faq__answer">No. Las genéricas parpadean a 50-120Hz de forma invisible. Ese parpadeo activa el sistema nervioso del bebé aunque no lo notes. ZZ Labs emite de forma continua, sin flicker certificado.</p>
+      </details>
+
+      <details class="zz-faq__item">
+        <summary class="zz-faq__summary">
+          <span>¿Le puede dañar los ojos al bebé?</span>
+          <span class="zz-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <p class="zz-faq__answer">No. La longitud de onda 660nm es luz visible roja estándar. No emite luz UV ni espectro azul. No existe riesgo ocular documentado para este rango.</p>
+      </details>
+
+      <details class="zz-faq__item">
+        <summary class="zz-faq__summary">
+          <span>¿La dejo encendida toda la noche?</span>
+          <span class="zz-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <p class="zz-faq__answer">Sí. 7W de consumo, no se calienta. Funciona perfectamente como luz nocturna continua — de hecho es lo recomendado para que el bebé distinga el día de la noche.</p>
+      </details>
+
+      <details class="zz-faq__item">
+        <summary class="zz-faq__summary">
+          <span>¿Cuándo empiezo a notar resultados?</span>
+          <span class="zz-faq__icon" aria-hidden="true"></span>
+        </summary>
+        <p class="zz-faq__answer">La primera noche ya es diferente. No es un suplemento que necesita acumularse. Es física: cambias la señal que recibe su cerebro desde el primer uso.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const list = document.getElementById('ZZFaqList');
+    if (!list) return;
+    const items = list.querySelectorAll('.zz-faq__item');
+    items.forEach((el) => {
+      el.addEventListener('toggle', () => {
+        if (el.open) {
+          items.forEach((other) => { if (other !== el) other.open = false; });
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ZZ FAQ",
+  "settings": [],
+  "presets": [{ "name": "ZZ FAQ" }]
+}
+{% endschema %}

@@ -1,0 +1,146 @@
+{% stylesheet %}
+.zz-footer {
+  background-color: var(--zz-bg-section);
+  color: var(--zz-text-muted);
+  padding: 80px 24px 40px;
+  font-family: var(--zz-font);
+  border-top: 1px solid var(--zz-border-subtle);
+}
+.zz-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.zz-footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--zz-border-subtle);
+}
+.zz-footer__brand-logo {
+  display: flex;
+  gap: 2px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.zz-footer__brand-logo-zz { color: #FFFFFF; font-weight: var(--zz-fw-bold); }
+.zz-footer__brand-logo-labs { color: var(--zz-red); font-weight: var(--zz-fw-medium); }
+.zz-footer__brand-claim {
+  color: var(--zz-text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 340px;
+}
+.zz-footer__col-title {
+  color: #FFFFFF;
+  font-weight: var(--zz-fw-bold);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+.zz-footer__links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.zz-footer__links a {
+  color: var(--zz-text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 150ms ease;
+}
+.zz-footer__links a:hover { color: var(--zz-red); }
+.zz-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.zz-footer__legal {
+  font-size: 12px;
+  color: var(--zz-text-dim);
+}
+.zz-footer__payments {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.zz-footer__payment-badge {
+  background: var(--zz-glass-bg-strong);
+  border: 1px solid var(--zz-border-subtle);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-primary);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 900px) {
+  .zz-footer__top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .zz-footer { padding: 60px 20px 32px; }
+}
+@media (max-width: 560px) {
+  .zz-footer__top { grid-template-columns: 1fr; }
+  .zz-footer__bottom { justify-content: flex-start; }
+}
+{% endstylesheet %}
+
+<footer class="zz-footer">
+  <div class="zz-footer__inner">
+    <div class="zz-footer__top">
+      <div class="zz-footer__brand">
+        <div class="zz-footer__brand-logo">
+          <span class="zz-footer__brand-logo-zz">ZZ</span><span class="zz-footer__brand-logo-labs">labs</span>
+        </div>
+        <p class="zz-footer__brand-claim">Luz roja 660nm para el sueño del bebé. Sin métodos. Sin consistencia. Se enrosca y ya.</p>
+      </div>
+
+      <div>
+        <div class="zz-footer__col-title">Producto</div>
+        <ul class="zz-footer__links">
+          <li><a href="/products/bombilla-luz-roja">Bombilla 660nm</a></li>
+          <li><a href="#ciencia">La Ciencia</a></li>
+          <li><a href="#instalacion">Cómo Funciona</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="zz-footer__col-title">Ayuda</div>
+        <ul class="zz-footer__links">
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="/pages/contact">Contacto</a></li>
+          <li><a href="/policies/shipping-policy">Envíos 24-48h</a></li>
+          <li><a href="/policies/refund-policy">Garantía 30 días</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="zz-footer__col-title">Legal</div>
+        <ul class="zz-footer__links">
+          <li><a href="/policies/privacy-policy">Privacidad</a></li>
+          <li><a href="/policies/terms-of-service">Términos</a></li>
+          <li><a href="/policies/legal-notice">Aviso legal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="zz-footer__bottom">
+      <div class="zz-footer__legal">© {{ 'now' | date: '%Y' }} ZZ Labs · Ecom Seed SL · Todos los derechos reservados</div>
+      <div class="zz-footer__payments">
+        <span class="zz-footer__payment-badge">Visa</span>
+        <span class="zz-footer__payment-badge">Mastercard</span>
+        <span class="zz-footer__payment-badge">PayPal</span>
+        <span class="zz-footer__payment-badge">Bizum</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "ZZ Footer",
+  "settings": [],
+  "presets": [{ "name": "ZZ Footer" }]
+}
+{% endschema %}

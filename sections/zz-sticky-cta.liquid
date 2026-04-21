@@ -1,0 +1,76 @@
+{% stylesheet %}
+.zz-sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 90;
+  font-family: var(--zz-font);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  transform: translateY(100%);
+  transition: transform 300ms ease;
+}
+.zz-sticky-cta.is-visible { transform: translateY(0); }
+.zz-sticky-cta__text {
+  font-weight: var(--zz-fw-medium);
+  font-size: 14px;
+}
+.zz-sticky-cta__btn {
+  background: #FFFFFF;
+  color: #111;
+  padding: 10px 20px;
+  border-radius: var(--zz-radius-pill);
+  font-weight: var(--zz-fw-bold);
+  font-size: 13px;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+.zz-sticky-cta__btn:hover { transform: translateY(-1px); }
+@media (max-width: 560px) {
+  .zz-sticky-cta { gap: 10px; padding: 10px 14px; }
+  .zz-sticky-cta__text { font-size: 12px; }
+  .zz-sticky-cta__btn { padding: 8px 14px; font-size: 12px; }
+}
+{% endstylesheet %}
+
+<div class="zz-sticky-cta" id="ZZStickyCta" role="complementary" aria-label="Comprar bombilla ZZ Labs">
+  <span class="zz-sticky-cta__text">Bombilla 660nm — 21,99€</span>
+  <a href="#comprar" class="zz-sticky-cta__btn">Añadir al carrito →</a>
+</div>
+
+<script>
+  (function () {
+    const cta = document.getElementById('ZZStickyCta');
+    if (!cta) return;
+    let ticking = false;
+    function update() {
+      const y = window.scrollY;
+      const docH = document.documentElement.scrollHeight;
+      const winH = window.innerHeight;
+      const maxScroll = docH - winH;
+      const nearBottom = y > maxScroll - 600;
+      if (y > 800 && !nearBottom) cta.classList.add('is-visible');
+      else cta.classList.remove('is-visible');
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ZZ Sticky CTA",
+  "settings": [],
+  "presets": [{ "name": "ZZ Sticky CTA" }]
+}
+{% endschema %}

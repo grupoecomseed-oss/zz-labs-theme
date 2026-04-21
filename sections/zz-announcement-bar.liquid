@@ -1,0 +1,70 @@
+{% stylesheet %}
+.zz-announce {
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  height: 38px;
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-medium);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.zz-announce__track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  white-space: nowrap;
+  animation: zz-ticker 28s linear infinite;
+  padding-left: 48px;
+  will-change: transform;
+}
+.zz-announce__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.zz-announce__sep {
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+@keyframes zz-ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.zz-announce:hover .zz-announce__track { animation-play-state: paused; }
+@media (max-width: 749px) {
+  .zz-announce { font-size: 11px; height: 36px; }
+  .zz-announce__track { gap: 32px; padding-left: 32px; animation-duration: 22s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zz-announce__track { animation: none; padding-left: 0; justify-content: center; width: 100%; }
+}
+{% endstylesheet %}
+
+{%- capture msg -%}
+<span class="zz-announce__item">🚛 Envíos Gratis 24/48h</span>
+<span class="zz-announce__sep">·</span>
+<span class="zz-announce__item">Garantía "duerme o devuelves" — 30 días</span>
+<span class="zz-announce__sep">·</span>
+<span class="zz-announce__item">660nm certificado · Sin parpadeo · Casquillo E27</span>
+<span class="zz-announce__sep">·</span>
+{%- endcapture -%}
+
+<div class="zz-announce" role="region" aria-label="Anuncios">
+  <div class="zz-announce__track" aria-hidden="false">
+    {{ msg }}
+    {{ msg }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ZZ Announcement Bar",
+  "settings": [],
+  "presets": [{ "name": "ZZ Announcement Bar" }]
+}
+{% endschema %}

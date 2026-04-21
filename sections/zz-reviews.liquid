@@ -1,0 +1,137 @@
+{% stylesheet %}
+.zz-reviews {
+  background-color: var(--zz-bg-card);
+  padding: 100px 24px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+  border-top: 1px solid var(--zz-border-subtle);
+  border-bottom: 1px solid var(--zz-border-subtle);
+}
+.zz-reviews__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.zz-reviews__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.zz-reviews__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-red);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  margin-bottom: 16px;
+  display: block;
+}
+.zz-reviews__title {
+  font-size: 42px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+  margin: 0;
+}
+
+.zz-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.zz-reviews__card {
+  background: var(--zz-glass-bg-strong);
+  border: 1px solid var(--zz-border-medium);
+  border-radius: var(--zz-radius-md);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.zz-reviews__stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--zz-red);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.zz-reviews__quote {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--zz-text-primary);
+  margin: 0;
+  font-style: normal;
+}
+.zz-reviews__quote::before {
+  content: '“';
+  color: var(--zz-red);
+  font-size: 28px;
+  font-weight: var(--zz-fw-bold);
+  line-height: 0;
+  margin-right: 4px;
+  vertical-align: -10px;
+}
+.zz-reviews__source {
+  font-size: 12px;
+  color: var(--zz-text-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--zz-border-subtle);
+}
+
+.zz-reviews__disclaimer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--zz-text-muted);
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .zz-reviews__grid { grid-template-columns: 1fr; gap: 14px; }
+  .zz-reviews { padding: 72px 20px; }
+  .zz-reviews__title { font-size: 30px; }
+}
+{% endstylesheet %}
+
+<section class="zz-reviews" aria-label="Voces del mercado">
+  <div class="zz-reviews__inner">
+    <div class="zz-reviews__header">
+      <span class="zz-reviews__eyebrow">Voces del mercado</span>
+      <h2 class="zz-reviews__title">Lo que dicen las madres que ya usan luz roja</h2>
+    </div>
+
+    <div class="zz-reviews__grid">
+      <article class="zz-reviews__card">
+        <span class="zz-reviews__stars" aria-hidden="true">★★★★★</span>
+        <p class="zz-reviews__quote">Yo la usaba con la lamparita de noche. Con mi bebé así dormía toda la noche. Si había que amamantar, esa luz no la estimulaba a despertarse.</p>
+        <span class="zz-reviews__source">Comentario Instagram · Bebé 4 meses</span>
+      </article>
+
+      <article class="zz-reviews__card">
+        <span class="zz-reviews__stars" aria-hidden="true">★★★★★</span>
+        <p class="zz-reviews__quote">Es una bombilla que pones en la lámpara de noche. No jode el sueño del bebé como la luz normal. La pongo y el niño ni se entera cuando le cambio el pañal.</p>
+        <span class="zz-reviews__source">Reddit · Bebé 3 meses</span>
+      </article>
+
+      <article class="zz-reviews__card">
+        <span class="zz-reviews__stars" aria-hidden="true">★★★★★</span>
+        <p class="zz-reviews__quote">Llevaba 6 semanas sin dormir más de 2 horas seguidas. La primera noche con la bombilla roja fueron 4 horas del tirón. Lloré de alivio.</p>
+        <span class="zz-reviews__source">Foro crianza · Bebé 2 meses</span>
+      </article>
+    </div>
+
+    <p class="zz-reviews__disclaimer">Testimonios recopilados del mercado hispanohablante. En cuanto las primeras familias ZZ Labs publiquen sus reseñas, aparecerán aquí.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ Reviews",
+  "settings": [],
+  "presets": [{ "name": "ZZ Reviews" }]
+}
+{% endschema %}

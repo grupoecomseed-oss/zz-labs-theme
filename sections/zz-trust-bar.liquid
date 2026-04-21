@@ -1,0 +1,92 @@
+{% stylesheet %}
+.zz-trustbar {
+  background-color: var(--zz-bg-card);
+  border-top: 1px solid var(--zz-border-subtle);
+  border-bottom: 1px solid var(--zz-border-subtle);
+  padding: 22px 24px;
+}
+.zz-trustbar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.zz-trustbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+.zz-trustbar__value {
+  font-size: 15px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+  letter-spacing: -0.01em;
+}
+.zz-trustbar__value--muted {
+  color: var(--zz-text-muted);
+}
+.zz-trustbar__label {
+  font-size: 11px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.zz-trustbar__sep {
+  width: 1px;
+  height: 32px;
+  background: var(--zz-border-subtle);
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .zz-trustbar { padding: 18px 16px; }
+  .zz-trustbar__sep { display: none; }
+  .zz-trustbar__inner { gap: 20px 24px; }
+  .zz-trustbar__item { min-width: 120px; }
+}
+{% endstylesheet %}
+
+<section class="zz-trustbar" aria-label="Confianza ZZ Labs">
+  <div class="zz-trustbar__inner">
+    <div class="zz-trustbar__item">
+      <span class="zz-trustbar__value">+150 familias</span>
+      <span class="zz-trustbar__label">ya duermen mejor</span>
+    </div>
+    <span class="zz-trustbar__sep" aria-hidden="true"></span>
+    <div class="zz-trustbar__item">
+      <span class="zz-trustbar__value zz-trustbar__value--muted">Vanderbilt University</span>
+      <span class="zz-trustbar__label">Estudio científico</span>
+    </div>
+    <span class="zz-trustbar__sep" aria-hidden="true"></span>
+    <div class="zz-trustbar__item">
+      <span class="zz-trustbar__value">24-48h</span>
+      <span class="zz-trustbar__label">Envío España</span>
+    </div>
+    <span class="zz-trustbar__sep" aria-hidden="true"></span>
+    <div class="zz-trustbar__item">
+      <span class="zz-trustbar__value">30 días</span>
+      <span class="zz-trustbar__label">Garantía</span>
+    </div>
+    <span class="zz-trustbar__sep" aria-hidden="true"></span>
+    <div class="zz-trustbar__item">
+      <span class="zz-trustbar__value">Sin parpadeo</span>
+      <span class="zz-trustbar__label">Certificado</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ Trust Bar",
+  "settings": [],
+  "presets": [{ "name": "ZZ Trust Bar" }]
+}
+{% endschema %}

@@ -1,0 +1,196 @@
+{% stylesheet %}
+.zz-header {
+  background-color: var(--zz-bg-base);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 250ms ease;
+  border-bottom: 1px solid var(--zz-border-subtle);
+}
+.zz-header--scrolled {
+  box-shadow: var(--zz-shadow-header);
+}
+.zz-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.zz-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--zz-font);
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.zz-header__logo-img { height: 32px; width: auto; display: block; }
+.zz-header__logo-zz { color: #FFFFFF; font-weight: var(--zz-fw-bold); }
+.zz-header__logo-labs { color: var(--zz-red); font-weight: var(--zz-fw-medium); }
+.zz-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.zz-header__link {
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-medium);
+  font-size: 14px;
+  color: var(--zz-text-primary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.zz-header__link:hover { color: var(--zz-red); }
+.zz-header__cta {
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  padding: 10px 22px;
+  border-radius: var(--zz-radius-pill);
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-bold);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+  letter-spacing: 0.01em;
+}
+.zz-header__cta:hover { background-color: var(--zz-red-hover); transform: translateY(-1px); }
+.zz-header__cart {
+  position: relative;
+  color: var(--zz-text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background 150ms ease;
+}
+.zz-header__cart:hover { background: var(--zz-glass-bg-strong); }
+.zz-header__cart svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zz-header__cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: var(--zz-fw-bold);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid var(--zz-bg-base);
+}
+.zz-header__cart-badge--hidden { display: none; }
+.zz-header__mobile-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: #FFFFFF;
+  cursor: pointer;
+  padding: 8px;
+}
+@media (max-width: 900px) {
+  .zz-header__nav { display: none; }
+  .zz-header__mobile-toggle { display: flex; }
+  .zz-header__nav--open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--zz-bg-base);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--zz-border-subtle);
+  }
+}
+{% endstylesheet %}
+
+<header class="zz-header" id="ZZHeader">
+  <div class="zz-header__inner">
+    <a href="/" class="zz-header__logo" aria-label="ZZ Labs inicio">
+      {% if section.settings.logo %}
+        <img src="{{ section.settings.logo | image_url: width: 400 }}"
+             alt="ZZ Labs" class="zz-header__logo-img"
+             width="{{ section.settings.logo.width }}"
+             height="{{ section.settings.logo.height }}">
+      {% else %}
+        <span class="zz-header__logo-zz">ZZ</span><span class="zz-header__logo-labs">labs</span>
+      {% endif %}
+    </a>
+
+    <nav class="zz-header__nav" id="ZZHeaderNav">
+      <a href="#ciencia" class="zz-header__link">La Ciencia</a>
+      <a href="#instalacion" class="zz-header__link">Cómo Funciona</a>
+      <a href="#faq" class="zz-header__link">Preguntas</a>
+      <a href="#comprar" class="zz-header__cta">Comprar 21,99€</a>
+      <a href="/cart" class="zz-header__cart" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="zz-header__cart-badge {% if cart.item_count == 0 %}zz-header__cart-badge--hidden{% endif %}"
+              id="ZZCartCount">{{ cart.item_count }}</span>
+      </a>
+    </nav>
+
+    <button class="zz-header__mobile-toggle" aria-label="Abrir menú" id="ZZHeaderToggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    const header = document.getElementById('ZZHeader');
+    const nav = document.getElementById('ZZHeaderNav');
+    const toggle = document.getElementById('ZZHeaderToggle');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('zz-header__nav--open'));
+    }
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 10) header.classList.add('zz-header--scrolled');
+      else header.classList.remove('zz-header--scrolled');
+      lastY = y;
+    }, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ZZ Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo ZZ Labs (PNG fondo transparente)"
+    }
+  ],
+  "presets": [{ "name": "ZZ Header" }]
+}
+{% endschema %}

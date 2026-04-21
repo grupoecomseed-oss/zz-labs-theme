@@ -1,0 +1,110 @@
+:root {
+  /* ===== COLORES MARCA ZZ LABS ===== */
+  /* Fondos */
+  --zz-bg-base: #08080C;
+  --zz-bg-section: #0D0D10;
+  --zz-bg-card: #111115;
+  --zz-bg-cold: #030812;
+  --zz-bg-warm: #0D0302;
+  --zz-bg-gradient-warm: linear-gradient(180deg, #100302 0%, #08080C 100%);
+
+  /* Acentos */
+  --zz-red: #C9402A;
+  --zz-red-hover: #B23823;
+  --zz-red-translucent: rgba(201, 64, 42, 0.3);
+  --zz-green-check: #1D9E75;
+
+  /* Texto */
+  --zz-text-primary: #FFFFFF;
+  --zz-text-muted: #888780;
+  --zz-text-dim: #555555;
+
+  /* Bordes y glass */
+  --zz-border-subtle: rgba(255, 255, 255, 0.06);
+  --zz-border-medium: rgba(255, 255, 255, 0.08);
+  --zz-glass-bg: rgba(255, 255, 255, 0.03);
+  --zz-glass-bg-strong: rgba(255, 255, 255, 0.04);
+
+  /* ===== TIPOGRAFÍA ===== */
+  --zz-font: 'Poppins', system-ui, -apple-system, sans-serif;
+  --zz-fw-regular: 400;
+  --zz-fw-medium: 500;
+  --zz-fw-bold: 700;
+
+  /* Escala tipográfica */
+  --zz-fs-caps: 12px;
+  --zz-fs-label: 13px;
+  --zz-fs-body-sm: 15px;
+  --zz-fs-body: 17px;
+  --zz-fs-sub: 20px;
+  --zz-fs-sub-lg: 28px;
+  --zz-fs-h3: 32px;
+  --zz-fs-h2: 48px;
+  --zz-fs-h1: 52px;
+  --zz-fs-display: 80px;
+  --zz-fs-hero-data: 120px;
+
+  /* Line heights */
+  --zz-lh-tight: 1.1;
+  --zz-lh-snug: 1.3;
+  --zz-lh-normal: 1.5;
+  --zz-lh-relaxed: 1.7;
+
+  /* Letter spacing */
+  --zz-ls-caps: 0.08em;
+  --zz-ls-tight: -0.02em;
+
+  /* ===== SPACING ===== */
+  --zz-space-xs: 8px;
+  --zz-space-sm: 16px;
+  --zz-space-md: 24px;
+  --zz-space-lg: 40px;
+  --zz-space-xl: 64px;
+  --zz-space-2xl: 96px;
+  --zz-space-section: 120px;
+
+  /* ===== RADIOS ===== */
+  --zz-radius-sm: 8px;
+  --zz-radius-md: 16px;
+  --zz-radius-lg: 24px;
+  --zz-radius-pill: 100px;
+
+  /* ===== SOMBRAS ===== */
+  --zz-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --zz-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --zz-shadow-cta: 0 8px 24px rgba(201, 64, 42, 0.3);
+
+  /* ===== TRANSICIONES ===== */
+  --zz-transition-fast: 150ms ease;
+  --zz-transition-base: 250ms ease;
+  --zz-transition-slow: 400ms ease;
+}
+
+/* ===== RESET TIPOGRÁFICO GLOBAL ===== */
+body {
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-regular);
+  background-color: var(--zz-bg-base);
+  color: var(--zz-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-bold);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+}
+
+/* Utilidades de texto ZZ Labs */
+.zz-caps {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  color: var(--zz-text-muted);
+}
+
+.zz-muted { color: var(--zz-text-muted); }
+.zz-dim { color: var(--zz-text-dim); }

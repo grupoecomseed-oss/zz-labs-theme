@@ -1,0 +1,808 @@
+{% stylesheet %}
+.zz-product {
+  background-color: var(--zz-bg-base);
+  padding: 40px 24px 32px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+}
+.zz-product__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .zz-product__inner { grid-template-columns: 1fr; gap: 32px; }
+  .zz-product { padding: 24px 20px 24px; }
+}
+
+/* ===== GALERÍA ===== */
+.zz-product__gallery {
+  position: sticky;
+  top: 120px;
+}
+@media (max-width: 900px) {
+  .zz-product__gallery { position: static; }
+}
+.zz-product__main-image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background-color: var(--zz-bg-card);
+  border-radius: var(--zz-radius-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+  position: relative;
+}
+.zz-product__main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 300ms ease;
+}
+.zz-product__thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.zz-product__thumb {
+  width: 76px;
+  height: 76px;
+  aspect-ratio: 1/1;
+  border-radius: var(--zz-radius-md);
+  overflow: hidden;
+  background-color: var(--zz-bg-card);
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 200ms ease;
+}
+.zz-product__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.zz-product__thumb.is-active {
+  border-color: var(--zz-red);
+}
+
+/* ===== FICHA ===== */
+.zz-product__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.zz-product__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  color: var(--zz-red);
+}
+.zz-product__title {
+  font-size: 32px;
+  font-weight: var(--zz-fw-bold);
+  line-height: var(--zz-lh-tight);
+  letter-spacing: var(--zz-ls-tight);
+  color: var(--zz-text-primary);
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .zz-product__title { font-size: 26px; }
+}
+.zz-product__subtitle {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--zz-text-muted);
+  margin: 0;
+  font-weight: var(--zz-fw-regular);
+}
+.zz-product__rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--zz-glass-bg);
+  border: 1px solid var(--zz-border-subtle);
+  border-radius: var(--zz-radius-md);
+  border-left: 3px solid var(--zz-red);
+}
+.zz-product__verified-badge {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(29, 158, 117, 0.12);
+  color: var(--zz-green-check);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.zz-product__verified-badge svg { width: 22px; height: 22px; }
+.zz-product__rating-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.zz-product__rating-text strong {
+  color: var(--zz-text-primary);
+  font-weight: var(--zz-fw-bold);
+  font-size: 14px;
+}
+.zz-product__rating-text span { color: var(--zz-text-muted); }
+.zz-product__price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--zz-border-subtle);
+  border-bottom: 1px solid var(--zz-border-subtle);
+}
+.zz-product__price {
+  font-size: 30px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: 1;
+}
+.zz-product__price-old {
+  font-size: 26px;
+  font-weight: var(--zz-fw-medium);
+  color: #E6C878;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #E6C878;
+  letter-spacing: var(--zz-ls-tight);
+  line-height: 1;
+  align-self: baseline;
+}
+.zz-product__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.zz-product__qty-label {
+  font-size: 13px;
+  color: var(--zz-text-muted);
+  font-weight: var(--zz-fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.zz-product__qty {
+  display: inline-flex;
+  align-items: center;
+  background: var(--zz-glass-bg-strong);
+  border: 1px solid var(--zz-border-medium);
+  border-radius: var(--zz-radius-pill);
+  overflow: hidden;
+  width: fit-content;
+}
+.zz-product__qty-btn {
+  background: transparent;
+  border: 0;
+  color: var(--zz-text-primary);
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease;
+}
+.zz-product__qty-btn:hover { background: rgba(255,255,255,0.06); }
+.zz-product__qty-input {
+  background: transparent;
+  border: 0;
+  color: var(--zz-text-primary);
+  width: 44px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: var(--zz-fw-medium);
+  font-family: var(--zz-font);
+  -moz-appearance: textfield;
+}
+.zz-product__qty-input::-webkit-outer-spin-button,
+.zz-product__qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+.zz-product__cta {
+  background-color: var(--zz-red);
+  color: #FFFFFF;
+  padding: 18px 28px;
+  border: 0;
+  border-radius: var(--zz-radius-pill);
+  font-family: var(--zz-font);
+  font-weight: var(--zz-fw-bold);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+  letter-spacing: 0.01em;
+  box-shadow: var(--zz-shadow-cta);
+  width: 100%;
+}
+.zz-product__cta:hover {
+  background-color: var(--zz-red-hover);
+  transform: translateY(-1px);
+}
+.zz-product__cta:disabled {
+  background-color: var(--zz-text-dim);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.zz-product__trust {
+  list-style: none;
+  padding: 20px 0 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--zz-border-subtle);
+}
+.zz-product__trust li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--zz-text-muted);
+  line-height: 1.4;
+}
+.zz-product__trust-check {
+  color: var(--zz-green-check);
+  font-weight: var(--zz-fw-bold);
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.zz-product__payments {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding-top: 16px;
+  align-items: center;
+  width: 100%;
+}
+.zz-product__payment-badge {
+  border: 1px solid var(--zz-border-subtle);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 52px;
+  overflow: hidden;
+  background: transparent;
+}
+.zz-product__payment-badge svg { display: block; width: 52px; height: 20px; }
+
+/* ===== DESPLEGABLES ===== */
+.zz-product__details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  margin-top: 4px;
+  border-top: 1px solid var(--zz-border-subtle);
+}
+.zz-product__detail {
+  background: var(--zz-glass-bg);
+  border: 1px solid var(--zz-border-subtle);
+  border-radius: var(--zz-radius-md);
+  overflow: hidden;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.zz-product__detail[open] {
+  border-color: var(--zz-border-medium);
+  background: var(--zz-glass-bg-strong);
+}
+.zz-product__detail-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-primary);
+  line-height: 1.3;
+}
+.zz-product__detail-summary::-webkit-details-marker { display: none; }
+.zz-product__detail-summary:focus-visible {
+  outline: 2px solid var(--zz-red);
+  outline-offset: -2px;
+}
+.zz-product__detail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.zz-product__detail-label svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--zz-red);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.zz-product__detail-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(201, 64, 42, 0.12);
+  color: var(--zz-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 200ms ease, color 200ms ease;
+}
+.zz-product__detail-icon::before,
+.zz-product__detail-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+}
+.zz-product__detail-icon::before { width: 10px; height: 2px; }
+.zz-product__detail-icon::after  { width: 2px; height: 10px; transition: transform 220ms ease; }
+.zz-product__detail[open] .zz-product__detail-icon::after { transform: scaleY(0); }
+.zz-product__detail[open] .zz-product__detail-icon { background: var(--zz-red); color: #FFFFFF; }
+.zz-product__detail-body {
+  padding: 0 18px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--zz-text-muted);
+}
+.zz-product__detail-body p { margin: 0 0 10px; }
+.zz-product__detail-body p:last-child { margin-bottom: 0; }
+.zz-product__spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+.zz-product__spec-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.zz-product__spec-key {
+  font-size: 10.5px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.zz-product__spec-val { color: var(--zz-text-primary); font-weight: var(--zz-fw-medium); }
+.zz-product__spec-compat {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--zz-border-subtle);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--zz-text-muted);
+}
+.zz-product__spec-compat strong { color: var(--zz-text-primary); font-weight: var(--zz-fw-bold); }
+@media (max-width: 560px) {
+  .zz-product__spec-list { grid-template-columns: 1fr; }
+}
+
+/* Nested FAQ inside hero dropdown */
+.zz-product__faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zz-product__faq-q {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--zz-border-subtle);
+  border-radius: var(--zz-radius-sm);
+  overflow: hidden;
+}
+.zz-product__faq-q[open] {
+  border-color: var(--zz-border-medium);
+  background: rgba(255, 255, 255, 0.035);
+}
+.zz-product__faq-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-primary);
+  line-height: 1.35;
+}
+.zz-product__faq-summary::-webkit-details-marker { display: none; }
+.zz-product__faq-summary:focus-visible {
+  outline: 2px solid var(--zz-red);
+  outline-offset: -2px;
+}
+.zz-product__faq-plus {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  position: relative;
+  margin-top: 4px;
+  color: var(--zz-red);
+}
+.zz-product__faq-plus::before,
+.zz-product__faq-plus::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  background: currentColor;
+  border-radius: 1px;
+}
+.zz-product__faq-plus::before { width: 10px; height: 1.5px; transform: translate(-50%, -50%); }
+.zz-product__faq-plus::after  { width: 1.5px; height: 10px; transform: translate(-50%, -50%); transition: transform 220ms ease; }
+.zz-product__faq-q[open] .zz-product__faq-plus::after { transform: translate(-50%, -50%) scaleY(0); }
+.zz-product__faq-a {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--zz-text-muted);
+  margin: 0;
+}
+
+/* Payment methods wrapper */
+.zz-product__payments-wrap { padding-top: 4px; }
+.zz-product__payments-label {
+  display: block;
+  font-size: 11px;
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+/* Vanderbilt academic seal badge — overrides of existing verified-badge */
+.zz-product__verified-badge--academic {
+  width: 52px;
+  height: 52px;
+  background-color: transparent;
+  color: inherit;
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 8px rgba(201, 161, 72, 0.18));
+}
+.zz-product__verified-badge--academic svg { width: 52px; height: 52px; }
+{% endstylesheet %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="zz-product" id="comprar">
+  <div class="zz-product__inner">
+
+    <div class="zz-product__gallery">
+      <div class="zz-product__main-image" id="ZZMainImage">
+        {% if product.images.size > 0 %}
+          <img src="{{ product.featured_image | image_url: width: 1200 }}"
+               alt="{{ product.featured_image.alt | default: product.title | escape }}"
+               id="ZZMainImageEl"
+               width="1200"
+               height="1200"
+               loading="eager">
+        {% endif %}
+      </div>
+      {% if product.images.size > 1 %}
+        <div class="zz-product__thumbs" id="ZZThumbs">
+          {% for image in product.images %}
+            <button type="button"
+                    class="zz-product__thumb {% if forloop.first %}is-active{% endif %}"
+                    data-image-url="{{ image | image_url: width: 1200 }}"
+                    aria-label="Ver imagen {{ forloop.index }}">
+              <img src="{{ image | image_url: width: 200 }}"
+                   alt="{{ image.alt | default: product.title | escape }}"
+                   width="200" height="200" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="zz-product__info">
+      <span class="zz-product__eyebrow">Luz roja 660nm · Sin parpadeo</span>
+
+      <h1 class="zz-product__title">Bombilla de Luz Roja para el Sueño del Bebé</h1>
+
+      <p class="zz-product__subtitle">Enciende la luz sin que su cerebro lo note. Tu bebé sigue en modo sueño. Tú también.</p>
+
+      <div class="zz-product__rating">
+        <span class="zz-product__verified-badge zz-product__verified-badge--academic" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="zzVandFace" cx="50%" cy="42%" r="72%">
+                <stop offset="0%" stop-color="#1A1C22"/>
+                <stop offset="70%" stop-color="#0A0B10"/>
+                <stop offset="100%" stop-color="#000000"/>
+              </radialGradient>
+              <linearGradient id="zzVandRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F5DC8F"/>
+                <stop offset="48%" stop-color="#C9A248"/>
+                <stop offset="100%" stop-color="#6D5319"/>
+              </linearGradient>
+              <linearGradient id="zzVandGoldTxt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EFD184"/>
+                <stop offset="100%" stop-color="#A98430"/>
+              </linearGradient>
+              <linearGradient id="zzVandV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FBEAB5"/>
+                <stop offset="45%" stop-color="#D8B15E"/>
+                <stop offset="100%" stop-color="#8B6920"/>
+              </linearGradient>
+              <path id="zzVandArcTop" d="M 22 50 A 28 28 0 0 1 78 50" fill="none"/>
+              <path id="zzVandArcBot" d="M 22 50 A 28 28 0 0 0 78 50" fill="none"/>
+            </defs>
+            <!-- outer gold rim -->
+            <circle cx="50" cy="50" r="48" fill="url(#zzVandRim)"/>
+            <!-- dark face -->
+            <circle cx="50" cy="50" r="45.5" fill="url(#zzVandFace)"/>
+            <!-- inner gold rings -->
+            <circle cx="50" cy="50" r="41" fill="none" stroke="url(#zzVandRim)" stroke-width="0.6"/>
+            <circle cx="50" cy="50" r="38.5" fill="none" stroke="#7D5F20" stroke-width="0.35" opacity="0.7"/>
+            <circle cx="50" cy="50" r="31" fill="none" stroke="#7D5F20" stroke-width="0.25" opacity="0.5"/>
+            <!-- top arc text -->
+            <text fill="url(#zzVandGoldTxt)" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="5.8" letter-spacing="1.3">
+              <textPath href="#zzVandArcTop" startOffset="50%" text-anchor="middle">· VANDERBILT UNIVERSITY ·</textPath>
+            </text>
+            <!-- bottom arc text (Latin-style) -->
+            <text fill="#A98430" font-family="Georgia, serif" font-weight="400" font-size="4.4" letter-spacing="1.8" font-style="italic">
+              <textPath href="#zzVandArcBot" startOffset="50%" text-anchor="middle">EST · MDCCCLXXIII</textPath>
+            </text>
+            <!-- Central V with drop shadow -->
+            <text x="50.5" y="58" text-anchor="middle" fill="#2A1F07" font-family="'Times New Roman', Georgia, serif" font-weight="900" font-size="34" font-style="italic" opacity="0.8">V</text>
+            <text x="50" y="57" text-anchor="middle" fill="url(#zzVandV)" font-family="'Times New Roman', Georgia, serif" font-weight="900" font-size="34" font-style="italic">V</text>
+            <!-- small decorative laurel ticks flanking V -->
+            <g fill="url(#zzVandGoldTxt)" opacity="0.85">
+              <path d="M 28 50 L 32 48 L 32 52 Z"/>
+              <path d="M 72 50 L 68 48 L 68 52 Z"/>
+            </g>
+          </svg>
+        </span>
+        <span class="zz-product__rating-text">
+          <strong>Basado en estudio de Vanderbilt University</strong>
+          <span>88% de melatonina suprimida por la luz blanca</span>
+        </span>
+      </div>
+
+      <div class="zz-product__price-block">
+        <span class="zz-product__price">{{ current_variant.price | money_without_trailing_zeros }}</span>
+        <span class="zz-product__price-old" aria-label="Precio anterior">24,99€</span>
+      </div>
+
+      <form method="post" action="/cart/add" class="zz-product__form" id="ZZProductForm">
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+        <span class="zz-product__qty-label">Cantidad</span>
+        <div class="zz-product__qty">
+          <button type="button" class="zz-product__qty-btn" id="ZZQtyDown" aria-label="Reducir cantidad">−</button>
+          <input type="number" name="quantity" value="1" min="1" class="zz-product__qty-input" id="ZZQtyInput" aria-label="Cantidad">
+          <button type="button" class="zz-product__qty-btn" id="ZZQtyUp" aria-label="Aumentar cantidad">+</button>
+        </div>
+
+        <button type="submit" class="zz-product__cta" {% unless current_variant.available %}disabled{% endunless %}>
+          {% if current_variant.available %}
+            Añadir al carrito — {{ current_variant.price | money_without_trailing_zeros }}
+          {% else %}
+            Agotado temporalmente
+          {% endif %}
+        </button>
+      </form>
+
+      <div class="zz-product__details">
+        <details class="zz-product__detail">
+          <summary class="zz-product__detail-summary">
+            <span class="zz-product__detail-label">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1 3h15v13H1z"/>
+                <path d="M16 8h4l3 3v5h-7"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              Envíos 24-48h
+            </span>
+            <span class="zz-product__detail-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="zz-product__detail-body">
+            <p><strong>España peninsular:</strong> 24-48h laborables tras confirmar el pedido. Envío gratis sin mínimo de compra.</p>
+            <p><strong>Baleares:</strong> 3-5 días laborables.</p>
+            <p>No realizamos envíos a Canarias, Ceuta ni Melilla.</p>
+            <p><strong>Seguimiento:</strong> recibirás un email con el número de tracking en cuanto salga del almacén.</p>
+          </div>
+        </details>
+
+        <details class="zz-product__detail">
+          <summary class="zz-product__detail-summary">
+            <span class="zz-product__detail-label">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+                <path d="M8.5 14c-1-1.5-1.5-3-1.5-5a5 5 0 1 1 10 0c0 2-.5 3.5-1.5 5"/>
+              </svg>
+              Especificaciones técnicas
+            </span>
+            <span class="zz-product__detail-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="zz-product__detail-body">
+            <ul class="zz-product__spec-list">
+              <li><span class="zz-product__spec-key">Longitud de onda</span><span class="zz-product__spec-val">660nm exactos</span></li>
+              <li><span class="zz-product__spec-key">Casquillo</span><span class="zz-product__spec-val">E27 estándar</span></li>
+              <li><span class="zz-product__spec-key">Potencia</span><span class="zz-product__spec-val">7W</span></li>
+              <li><span class="zz-product__spec-key">Tipo</span><span class="zz-product__spec-val">LED sin parpadeo</span></li>
+              <li><span class="zz-product__spec-key">Flicker</span><span class="zz-product__spec-val">0% certificado</span></li>
+              <li><span class="zz-product__spec-key">Tensión</span><span class="zz-product__spec-val">220-240V AC</span></li>
+              <li><span class="zz-product__spec-key">Vida útil</span><span class="zz-product__spec-val">~25.000 h</span></li>
+              <li><span class="zz-product__spec-key">Emisión UV / azul</span><span class="zz-product__spec-val">Ninguna</span></li>
+            </ul>
+            <p class="zz-product__spec-compat"><strong>Compatibilidad:</strong> lámparas de mesa, pie y techo con casquillo E27 estándar. Compatible con interruptores tradicionales. No requiere adaptadores, regletas especiales ni apps.</p>
+          </div>
+        </details>
+
+        <details class="zz-product__detail">
+          <summary class="zz-product__detail-summary">
+            <span class="zz-product__detail-label">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              Garantía 30 días
+            </span>
+            <span class="zz-product__detail-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="zz-product__detail-body">
+            <p><strong>Duerme o devuelves.</strong> Si en 30 días no notas diferencia en las noches de tu bebé, escríbenos y te devolvemos el dinero — sin preguntas.</p>
+            <p>Envío de devolución cubierto por nosotros. Solo necesitas enviarnos un email desde la dirección con la que hiciste el pedido.</p>
+          </div>
+        </details>
+
+        <details class="zz-product__detail">
+          <summary class="zz-product__detail-summary">
+            <span class="zz-product__detail-label">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12" y2="17"/>
+              </svg>
+              Preguntas frecuentes
+            </span>
+            <span class="zz-product__detail-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="zz-product__detail-body">
+            <div class="zz-product__faq-list">
+              <details class="zz-product__faq-q">
+                <summary class="zz-product__faq-summary">¿Vale con cualquier lámpara de casa?<span class="zz-product__faq-plus" aria-hidden="true"></span></summary>
+                <p class="zz-product__faq-a">Sí. Casquillo E27 estándar — el mismo que tiene prácticamente cualquier lámpara de mesa, pie o techo. Sin adaptadores. Sin instalar nada.</p>
+              </details>
+              <details class="zz-product__faq-q">
+                <summary class="zz-product__faq-summary">¿No es lo mismo que una bombilla roja de Amazon?<span class="zz-product__faq-plus" aria-hidden="true"></span></summary>
+                <p class="zz-product__faq-a">No. Las genéricas parpadean a 50-120Hz de forma invisible. Ese parpadeo activa el sistema nervioso del bebé aunque no lo notes. ZZ Labs emite de forma continua, sin flicker certificado.</p>
+              </details>
+              <details class="zz-product__faq-q">
+                <summary class="zz-product__faq-summary">¿Le puede dañar los ojos al bebé?<span class="zz-product__faq-plus" aria-hidden="true"></span></summary>
+                <p class="zz-product__faq-a">No. La longitud de onda 660nm es luz visible roja estándar. No emite luz UV ni espectro azul. No existe riesgo ocular documentado para este rango.</p>
+              </details>
+              <details class="zz-product__faq-q">
+                <summary class="zz-product__faq-summary">¿La dejo encendida toda la noche?<span class="zz-product__faq-plus" aria-hidden="true"></span></summary>
+                <p class="zz-product__faq-a">Sí. 7W de consumo, no se calienta. Funciona perfectamente como luz nocturna continua — de hecho es lo recomendado para que el bebé distinga el día de la noche.</p>
+              </details>
+              <details class="zz-product__faq-q">
+                <summary class="zz-product__faq-summary">¿Cuándo empiezo a notar resultados?<span class="zz-product__faq-plus" aria-hidden="true"></span></summary>
+                <p class="zz-product__faq-a">La primera noche ya es diferente. No es un suplemento que necesita acumularse. Es física: cambias la señal que recibe su cerebro desde el primer uso.</p>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="zz-product__payments-wrap">
+        <span class="zz-product__payments-label">Métodos de pago seguros</span>
+        <div class="zz-product__payments" aria-label="Métodos de pago aceptados">
+          <span class="zz-product__payment-badge" aria-label="Visa">
+            <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="52" height="20" rx="3" fill="#1A1F71"/>
+              <text x="26" y="15" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="12" font-style="italic" letter-spacing="1.2">VISA</text>
+            </svg>
+          </span>
+          <span class="zz-product__payment-badge" aria-label="Mastercard">
+            <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="52" height="20" rx="3" fill="#FFFFFF" stroke="#EEE" stroke-width="0.5"/>
+              <circle cx="21" cy="10" r="7" fill="#EB001B"/>
+              <circle cx="31" cy="10" r="7" fill="#F79E1B"/>
+              <path d="M26 4.5 A7 7 0 0 1 26 15.5 A7 7 0 0 1 26 4.5" fill="#FF5F00"/>
+            </svg>
+          </span>
+          <span class="zz-product__payment-badge" aria-label="American Express">
+            <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="52" height="20" rx="3" fill="#2E77BC"/>
+              <text x="26" y="9" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="4.2" letter-spacing="0.4">AMERICAN</text>
+              <text x="26" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="4.2" letter-spacing="0.4">EXPRESS</text>
+            </svg>
+          </span>
+          <span class="zz-product__payment-badge" aria-label="PayPal">
+            <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="52" height="20" rx="3" fill="#FFFFFF" stroke="#EEE" stroke-width="0.5"/>
+              <text x="26" y="14" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="11" letter-spacing="-0.3">
+                <tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan>
+              </text>
+            </svg>
+          </span>
+          <span class="zz-product__payment-badge" aria-label="Bizum">
+            <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="52" height="20" rx="3" fill="#FFFFFF" stroke="#EEE" stroke-width="0.5"/>
+              <text x="26" y="14.5" text-anchor="middle" fill="#04D4B6" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="12" letter-spacing="-0.4">Bizum</text>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const mainImg = document.getElementById('ZZMainImageEl');
+    const thumbs = document.querySelectorAll('#ZZThumbs .zz-product__thumb');
+    if (mainImg && thumbs.length) {
+      thumbs.forEach(t => {
+        t.addEventListener('click', () => {
+          const url = t.getAttribute('data-image-url');
+          if (!url) return;
+          mainImg.style.opacity = '0';
+          setTimeout(() => {
+            mainImg.src = url;
+            mainImg.style.opacity = '1';
+          }, 150);
+          thumbs.forEach(x => x.classList.remove('is-active'));
+          t.classList.add('is-active');
+        });
+      });
+    }
+
+    const qtyInput = document.getElementById('ZZQtyInput');
+    const qtyUp = document.getElementById('ZZQtyUp');
+    const qtyDown = document.getElementById('ZZQtyDown');
+    if (qtyInput && qtyUp && qtyDown) {
+      qtyUp.addEventListener('click', () => {
+        qtyInput.value = parseInt(qtyInput.value || '1', 10) + 1;
+      });
+      qtyDown.addEventListener('click', () => {
+        const v = parseInt(qtyInput.value || '1', 10);
+        if (v > 1) qtyInput.value = v - 1;
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ZZ Product Hero",
+  "settings": [],
+  "presets": [
+    { "name": "ZZ Product Hero" }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

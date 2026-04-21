@@ -1,0 +1,195 @@
+{% stylesheet %}
+.zz-inst {
+  background-color: var(--zz-bg-section);
+  padding: 100px 24px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+}
+.zz-inst__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.zz-inst__header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.zz-inst__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-red);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  margin-bottom: 16px;
+  display: block;
+}
+.zz-inst__title {
+  font-size: 42px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+  margin: 0;
+}
+
+.zz-inst__steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  position: relative;
+}
+.zz-inst__steps::before {
+  content: '';
+  position: absolute;
+  top: 46px;
+  left: 18%;
+  right: 18%;
+  height: 0;
+  border-top: 2px dashed var(--zz-red-translucent);
+  z-index: 0;
+  pointer-events: none;
+}
+.zz-inst__step {
+  position: relative;
+  z-index: 1;
+  background: var(--zz-bg-section);
+  padding: 8px 16px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.zz-inst__step-num {
+  font-size: 36px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-red);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: 1;
+}
+.zz-inst__step-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--zz-glass-bg-strong);
+  border: 1px solid var(--zz-border-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zz-text-primary);
+}
+.zz-inst__step-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zz-inst__step-title {
+  font-size: 20px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  margin: 0;
+  line-height: var(--zz-lh-snug);
+}
+.zz-inst__step-sub {
+  font-size: 14px;
+  color: var(--zz-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 260px;
+}
+
+.zz-inst__features {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.zz-inst__feature {
+  background: var(--zz-glass-bg-strong);
+  border: 1px solid var(--zz-border-medium);
+  border-radius: var(--zz-radius-md);
+  padding: 28px 24px;
+}
+.zz-inst__feature-title {
+  font-size: 16px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  margin: 0 0 10px;
+}
+.zz-inst__feature-sub {
+  font-size: 14px;
+  color: var(--zz-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .zz-inst { padding: 72px 20px; }
+  .zz-inst__title { font-size: 30px; }
+  .zz-inst__steps { grid-template-columns: 1fr; gap: 40px; }
+  .zz-inst__steps::before { display: none; }
+}
+{% endstylesheet %}
+
+<section class="zz-inst" id="instalacion" aria-label="Cómo se usa">
+  <div class="zz-inst__inner">
+    <div class="zz-inst__header">
+      <span class="zz-inst__eyebrow">Cómo se usa</span>
+      <h2 class="zz-inst__title">Tres pasos. Diez segundos. Esta noche.</h2>
+    </div>
+
+    <div class="zz-inst__steps" aria-label="Tres pasos para instalar">
+      <div class="zz-inst__step">
+        <span class="zz-inst__step-num">01</span>
+        <span class="zz-inst__step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M8.5 14c-1-1.5-1.5-3-1.5-5a5 5 0 1 1 10 0c0 2-.5 3.5-1.5 5"/>
+          </svg>
+        </span>
+        <h3 class="zz-inst__step-title">Desenroscas la de siempre</h3>
+        <p class="zz-inst__step-sub">La que tienes ahora mismo.</p>
+      </div>
+
+      <div class="zz-inst__step">
+        <span class="zz-inst__step-num">02</span>
+        <span class="zz-inst__step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2v4"/>
+            <path d="M12 18v4"/>
+            <path d="M4.93 4.93l2.83 2.83"/>
+            <path d="M16.24 16.24l2.83 2.83"/>
+            <path d="M2 12h4"/>
+            <path d="M18 12h4"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </span>
+        <h3 class="zz-inst__step-title">Enroscas la ZZ Labs</h3>
+        <p class="zz-inst__step-sub">Casquillo E27 estándar — compatible con el 99% de lámparas de mesa, pie y techo.</p>
+      </div>
+
+      <div class="zz-inst__step">
+        <span class="zz-inst__step-num">03</span>
+        <span class="zz-inst__step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <h3 class="zz-inst__step-title">Esa noche ya es diferente</h3>
+        <p class="zz-inst__step-sub">Sin aprender nada. Sin cambiar ninguna rutina.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ Instalación",
+  "settings": [],
+  "presets": [{ "name": "ZZ Instalación" }]
+}
+{% endschema %}

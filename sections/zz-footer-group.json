@@ -1,0 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "ZZ Footer Group",
+  "type": "footer",
+  "sections": {
+    "sticky-cta": { "type": "zz-sticky-cta", "settings": {} },
+    "footer": { "type": "zz-footer", "settings": {} }
+  },
+  "order": ["sticky-cta", "footer"]
+}

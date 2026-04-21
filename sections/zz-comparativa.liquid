@@ -1,0 +1,241 @@
+{% stylesheet %}
+.zz-comp {
+  background-color: var(--zz-bg-base);
+  padding: 100px 24px;
+  color: var(--zz-text-primary);
+  font-family: var(--zz-font);
+}
+.zz-comp__inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.zz-comp__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.zz-comp__eyebrow {
+  font-size: var(--zz-fs-caps);
+  font-weight: var(--zz-fw-medium);
+  color: var(--zz-red);
+  text-transform: uppercase;
+  letter-spacing: var(--zz-ls-caps);
+  margin-bottom: 16px;
+  display: block;
+}
+.zz-comp__title {
+  font-size: 42px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-tight);
+  margin: 0;
+}
+
+.zz-comp__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: var(--zz-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--zz-border-subtle);
+}
+.zz-comp__table th,
+.zz-comp__table td {
+  padding: 18px 22px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--zz-border-subtle);
+}
+.zz-comp__table tr:last-child th,
+.zz-comp__table tr:last-child td {
+  border-bottom: 0;
+}
+.zz-comp__col-head {
+  font-size: 13px;
+  font-weight: var(--zz-fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.zz-comp__head-row th:first-child {
+  background: transparent;
+  color: var(--zz-text-muted);
+}
+.zz-comp__head-row th:nth-child(2) {
+  background: transparent;
+  color: var(--zz-text-dim);
+  width: 34%;
+}
+.zz-comp__head-row th:last-child {
+  background: var(--zz-red);
+  color: #FFFFFF;
+  width: 34%;
+}
+.zz-comp__row-label {
+  background: var(--zz-bg-section);
+  color: var(--zz-text-primary);
+  font-weight: var(--zz-fw-medium);
+  width: 32%;
+}
+.zz-comp__cell--them {
+  background: var(--zz-bg-base);
+  color: var(--zz-text-dim);
+}
+.zz-comp__cell--them s {
+  color: var(--zz-text-muted);
+  text-decoration-thickness: 1px;
+}
+.zz-comp__cell--us {
+  background: var(--zz-bg-card);
+  color: var(--zz-text-primary);
+  border-left: 3px solid var(--zz-red);
+  font-weight: var(--zz-fw-medium);
+}
+.zz-comp__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+.zz-comp__icon svg {
+  width: 18px; height: 18px;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zz-comp__icon--check { color: var(--zz-green-check); }
+.zz-comp__icon--x { color: var(--zz-red); }
+
+.zz-comp__claim {
+  margin: 56px auto 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: var(--zz-fw-bold);
+  color: var(--zz-text-primary);
+  letter-spacing: var(--zz-ls-tight);
+  line-height: var(--zz-lh-snug);
+  max-width: 640px;
+}
+
+.zz-comp__cards { display: none; }
+
+@media (max-width: 749px) {
+  .zz-comp { padding: 72px 14px; }
+  .zz-comp__title { font-size: 28px; }
+  .zz-comp__table {
+    font-size: 12.5px;
+    border-radius: var(--zz-radius-md);
+    table-layout: fixed;
+  }
+  .zz-comp__table th,
+  .zz-comp__table td {
+    padding: 10px 8px;
+    vertical-align: middle;
+    word-break: break-word;
+  }
+  .zz-comp__col-head { font-size: 10px; letter-spacing: 0.06em; }
+  .zz-comp__head-row th:first-child { width: 38%; }
+  .zz-comp__head-row th:nth-child(2),
+  .zz-comp__head-row th:last-child { width: 31%; }
+  .zz-comp__row-label {
+    font-size: 12px;
+    padding: 10px 8px;
+    font-weight: var(--zz-fw-medium);
+    line-height: 1.3;
+  }
+  .zz-comp__cell--them,
+  .zz-comp__cell--us { font-size: 12px; line-height: 1.3; }
+  .zz-comp__cell--us { border-left-width: 2px; font-weight: var(--zz-fw-medium); }
+  .zz-comp__icon { width: 16px; height: 16px; }
+  .zz-comp__icon svg { width: 14px; height: 14px; }
+  .zz-comp__claim { font-size: 18px; margin-top: 36px; }
+}
+@media (max-width: 420px) {
+  .zz-comp { padding: 64px 10px; }
+  .zz-comp__table { font-size: 11.5px; }
+  .zz-comp__table th,
+  .zz-comp__table td { padding: 8px 6px; }
+  .zz-comp__row-label, .zz-comp__cell--them, .zz-comp__cell--us { font-size: 11px; }
+}
+{% endstylesheet %}
+
+{%- capture icon_check -%}
+<span class="zz-comp__icon zz-comp__icon--check" aria-hidden="true">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+</span>
+{%- endcapture -%}
+{%- capture icon_x -%}
+<span class="zz-comp__icon zz-comp__icon--x" aria-hidden="true">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</span>
+{%- endcapture -%}
+
+<section class="zz-comp" aria-label="Comparativa con alternativas">
+  <div class="zz-comp__inner">
+    <div class="zz-comp__header">
+      <span class="zz-comp__eyebrow">Por qué no más consultorías</span>
+      <h2 class="zz-comp__title">21,99€ frente a todo lo que ya has probado.</h2>
+    </div>
+
+    <table class="zz-comp__table" aria-label="Comparativa ZZ Labs vs alternativas">
+      <thead>
+        <tr class="zz-comp__head-row">
+          <th></th>
+          <th class="zz-comp__col-head">Otras soluciones</th>
+          <th class="zz-comp__col-head">ZZ Labs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="zz-comp__row-label">Consultoría de sueño</th>
+          <td class="zz-comp__cell--them"><s>150-500€</s></td>
+          <td class="zz-comp__cell--us">21,99€</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Ruido blanco</th>
+          <td class="zz-comp__cell--them"><s>40-80€</s></td>
+          <td class="zz-comp__cell--us">—</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Colecho</th>
+          <td class="zz-comp__cell--them">Agotadora</td>
+          <td class="zz-comp__cell--us">—</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Métodos con llanto</th>
+          <td class="zz-comp__cell--them">Contra tus valores</td>
+          <td class="zz-comp__cell--us">—</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Resultado primera noche</th>
+          <td class="zz-comp__cell--them">No garantizado {{ icon_x }}</td>
+          <td class="zz-comp__cell--us">{{ icon_check }}</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Sin aprender nada</th>
+          <td class="zz-comp__cell--them">{{ icon_x }}</td>
+          <td class="zz-comp__cell--us">{{ icon_check }}</td>
+        </tr>
+        <tr>
+          <th class="zz-comp__row-label">Sin mantener consistencia</th>
+          <td class="zz-comp__cell--them">{{ icon_x }}</td>
+          <td class="zz-comp__cell--us">{{ icon_check }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="zz-comp__claim">Sin métodos. Sin consistencia. Se enrosca y ya.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZZ Comparativa",
+  "settings": [],
+  "presets": [{ "name": "ZZ Comparativa" }]
+}
+{% endschema %}
